@@ -1,301 +1,935 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#121212">
-<title>Clicks · Soluções Tecnológicas</title>
-<meta name="description" content="Servidor próprio com aplicações instaladas, sites e sistemas sob medida, e suporte e manutenção. Tudo explicado, com o custo dos serviços de terceiros repassado com transparência.">
-<link rel="icon" type="image/svg+xml" sizes="32x32" href="assets/favicon-32.svg">
-<link rel="icon" type="image/svg+xml" sizes="16x16" href="assets/favicon-16.svg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121212" />
+    <title>Clicks · Soluções Tecnológicas</title>
+    <meta
+      name="description"
+      content="Servidor próprio com aplicações instaladas, sites e sistemas sob medida, e suporte e manutenção. Tudo explicado, com o custo dos serviços de terceiros repassado com transparência."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="32x32"
+      href="assets/favicon-32.svg"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="16x16"
+      href="assets/favicon-16.svg"
+    />
 
-<!-- Fontes (Google Fonts, licença OFL). Sem internet, o navegador usa fontes do sistema. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js');</script>
-</head>
+    <!-- Fontes (Google Fonts, licença OFL). Sem internet, o navegador usa fontes do sistema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
 
-<body>
-<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
-<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-
-<!-- Símbolos reutilizáveis -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="logo-mark" viewBox="0 0 118 118"><path fill="currentColor" fill-rule="evenodd" d="M0 59C0 26.415 26.415 0 59 0C91.585 0 118 26.415 118 59C118 91.585 91.585 118 59 118C26.415 118 0 91.585 0 59ZM43.6 6.5C42.164 6.5 41 7.664 41 9.1L41 19C41 20.436 42.164 21.6 43.6 21.6L43.67 21.6C45.106 21.6 46.27 20.436 46.27 19L46.27 9.1C46.27 7.664 45.106 6.5 43.67 6.5L43.6 6.5ZM27.736 14.672L27.687 14.721C26.671 15.736 26.671 17.383 27.687 18.398L34.687 25.398C35.702 26.414 37.349 26.414 38.364 25.398L38.413 25.349C39.429 24.334 39.429 22.687 38.413 21.672L31.413 14.672C30.398 13.656 28.751 13.656 27.736 14.672ZM22.1 28C20.664 28 19.5 29.164 19.5 30.6L19.5 30.67L19.5 30.67C19.5 32.106 20.664 33.27 22.1 33.27L32 33.27C33.436 33.27 34.6 32.106 34.6 30.67L34.6 30.6C34.6 29.164 33.436 28 32 28L22.1 28ZM43.6 30.6L43.6 77.083L56.113 66.356L65.051 87.81L73.99 84.234L65.051 62.781L81.14 62.781L43.6 30.6Z"/></symbol>
-  <symbol id="cursor" viewBox="0 0 21 32"><path d="M0 0 L0 26 L7 20 L12 32 L17 30 L12 18 L21 18 Z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
-  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
-</svg>
-
-<header class="site-header" data-id="main-header">
-  <div class="container header-inner">
-    <a class="logo" href="#inicio" data-id="header-logo-link" aria-label="Clicks, ir para o início">
-      <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span>clicks</span>
-    </a>
-    <nav aria-label="Principal" data-id="main-nav">
-      <ul class="nav-list">
-        <li><a class="nav-link" href="#servicos" data-id="nav-services-link">O que fazemos</a></li>
-        <li><a class="nav-link" href="#demo" data-id="nav-demo-link">Na prática</a></li>
-        <li><a class="nav-link" href="#cobranca" data-id="nav-billing-link">Como cobramos</a></li>
-        <li><a class="nav-link" href="#jeito" data-id="nav-approach-link">Jeito de trabalhar</a></li>
-        <li><a class="nav-link" href="#projetos" data-id="nav-projects-link">Projetos</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#contato" data-id="header-contact-button" data-ripple>Falar com a Clicks</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-id="menu-toggle-button">
-      <svg class="icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
-      <svg class="icon-close" aria-hidden="true"><use href="#i-close"/></svg>
-      <span>Menu</span>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobile-menu" hidden data-id="mobile-menu">
-    <div class="container">
-      <ul>
-        <li><a class="nav-link" href="#servicos" data-id="mobile-services-link">O que fazemos</a></li>
-        <li><a class="nav-link" href="#demo" data-id="mobile-demo-link">Na prática</a></li>
-        <li><a class="nav-link" href="#cobranca" data-id="mobile-billing-link">Como cobramos</a></li>
-        <li><a class="nav-link" href="#jeito" data-id="mobile-approach-link">Jeito de trabalhar</a></li>
-        <li><a class="nav-link" href="#projetos" data-id="mobile-projects-link">Projetos</a></li>
-      </ul>
-      <a class="btn btn-primary" href="#contato" data-id="mobile-contact-button">Falar com a Clicks</a>
+  <body>
+    <div class="progress" aria-hidden="true">
+      <span id="progress-bar"></span>
     </div>
-  </div>
-</header>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<main id="conteudo" data-id="main-content">
+    <!-- Símbolos reutilizáveis -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="logo-mark" viewBox="0 0 118 118">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M0 59C0 26.415 26.415 0 59 0C91.585 0 118 26.415 118 59C118 91.585 91.585 118 59 118C26.415 118 0 91.585 0 59ZM43.6 6.5C42.164 6.5 41 7.664 41 9.1L41 19C41 20.436 42.164 21.6 43.6 21.6L43.67 21.6C45.106 21.6 46.27 20.436 46.27 19L46.27 9.1C46.27 7.664 45.106 6.5 43.67 6.5L43.6 6.5ZM27.736 14.672L27.687 14.721C26.671 15.736 26.671 17.383 27.687 18.398L34.687 25.398C35.702 26.414 37.349 26.414 38.364 25.398L38.413 25.349C39.429 24.334 39.429 22.687 38.413 21.672L31.413 14.672C30.398 13.656 28.751 13.656 27.736 14.672ZM22.1 28C20.664 28 19.5 29.164 19.5 30.6L19.5 30.67L19.5 30.67C19.5 32.106 20.664 33.27 22.1 33.27L32 33.27C33.436 33.27 34.6 32.106 34.6 30.67L34.6 30.6C34.6 29.164 33.436 28 32 28L22.1 28ZM43.6 30.6L43.6 77.083L56.113 66.356L65.051 87.81L73.99 84.234L65.051 62.781L81.14 62.781L43.6 30.6Z"
+        />
+      </symbol>
+      <symbol id="cursor" viewBox="0 0 21 32">
+        <path d="M0 0 L0 26 L7 20 L12 32 L17 30 L12 18 L21 18 Z" />
+      </symbol>
+      <symbol
+        id="i-arrow"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M12 5l7 7-7 7" />
+      </symbol>
+      <symbol
+        id="i-server"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="2" y="2" width="20" height="8" rx="2" />
+        <rect x="2" y="14" width="20" height="8" rx="2" />
+        <path d="M6 6h.01M6 18h.01" />
+      </symbol>
+      <symbol
+        id="i-globe"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20" />
+      </symbol>
+      <symbol
+        id="i-wrench"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+        />
+      </symbol>
+      <symbol
+        id="i-menu"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </symbol>
+      <symbol
+        id="i-close"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </symbol>
+      <symbol
+        id="i-alert"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4M12 16h.01" />
+      </symbol>
+    </svg>
 
-  <!-- ============ Início: o que a Clicks faz ============ -->
-  <section class="section hero" id="inicio" aria-labelledby="hero-title" data-id="hero-section" style="
-    padding-top: 20px;
-">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="t-label accent">Clicks · Soluções Tecnológicas</p>
-        <h1 class="t-display hero-title" id="hero-title" data-id="hero-title">
-          <span class="line"><span>Seu negócio</span></span>
-          <span class="line"><span>na internet,</span></span>
-          <span class="line"><span class="accent">do jeito certo.</span></span>
-        </h1>
-        <p class="t-lead measure hero-sub">Tudo explicado, sem nada subentendido.</p>
-        <p class="muted measure hero-text">A Clicks monta servidores próprios com aplicações instaladas, cria sites e sistemas sob medida e cuida de tudo depois de entregue. Cada decisão é explicada, e nada fica subentendido.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contato" data-id="hero-contact-button" data-ripple>Falar com a Clicks <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-secondary" href="#servicos" data-id="hero-services-button">Ver o que fazemos</a>
+    <header class="site-header" data-id="main-header">
+      <div class="container header-inner">
+        <a
+          class="logo"
+          href="#inicio"
+          data-id="header-logo-link"
+          aria-label="Clicks, ir para o início"
+        >
+          <svg class="logo-mark" aria-hidden="true">
+            <use href="#logo-mark" /></svg
+          ><span>clicks</span>
+        </a>
+        <nav aria-label="Principal" data-id="main-nav">
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#servicos" data-id="nav-services-link"
+                >O que fazemos</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#demo" data-id="nav-demo-link"
+                >Na prática</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#cobranca" data-id="nav-billing-link"
+                >Como cobramos</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#jeito" data-id="nav-approach-link"
+                >Jeito de trabalhar</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#projetos" data-id="nav-projects-link"
+                >Projetos</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <a
+          class="btn btn-primary btn-sm header-cta"
+          href="#contato"
+          data-id="header-contact-button"
+          data-ripple
+          >Falar com a Clicks</a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-id="menu-toggle-button"
+        >
+          <svg class="icon-open" aria-hidden="true"><use href="#i-menu" /></svg>
+          <svg class="icon-close" aria-hidden="true">
+            <use href="#i-close" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" hidden data-id="mobile-menu">
+        <div class="container">
+          <ul>
+            <li>
+              <a
+                class="nav-link"
+                href="#servicos"
+                data-id="mobile-services-link"
+                >O que fazemos</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#demo" data-id="mobile-demo-link"
+                >Na prática</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#cobranca" data-id="mobile-billing-link"
+                >Como cobramos</a
+              >
+            </li>
+            <li>
+              <a class="nav-link" href="#jeito" data-id="mobile-approach-link"
+                >Jeito de trabalhar</a
+              >
+            </li>
+            <li>
+              <a
+                class="nav-link"
+                href="#projetos"
+                data-id="mobile-projects-link"
+                >Projetos</a
+              >
+            </li>
+          </ul>
+          <a
+            class="btn btn-primary"
+            href="#contato"
+            data-id="mobile-contact-button"
+            >Falar com a Clicks</a
+          >
         </div>
       </div>
-      <div class="motif" aria-hidden="true" data-id="hero-motif">
-        <span class="ring ring-outer"></span><span class="ring ring-mid"></span>
-        <svg class="cursor" viewBox="0 0 21 32"><use href="#cursor"/></svg>
-      </div>
-    </div>
-  </section>
+    </header>
 
-  <div class="marquee" aria-hidden="true" data-id="marquee-strip">
-    <div class="marquee-track">
-      <span>Servidor próprio</span><span>Sites sob medida</span><span>Sistemas personalizados</span><span>Suporte e manutenção</span><span>Custo justo</span><span>Tudo explicado</span>
-      <span>Servidor próprio</span><span>Sites sob medida</span><span>Sistemas personalizados</span><span>Suporte e manutenção</span><span>Custo justo</span><span>Tudo explicado</span>
-    </div>
-  </div>
-
-  <!-- ============ O que fazemos ============ -->
-  <section class="section" id="servicos" aria-labelledby="servicos-title" data-id="services-section">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="t-label">O que fazemos</p>
-        <h2 class="t-h2" id="servicos-title">Dois serviços, e o cuidado de quem fez continua depois da entrega.</h2>
-        <p class="muted measure">Você fala com uma pessoa só: a mesma que monta, instala, entrega e dá suporte.</p>
-      </header>
-
-      <ol class="service-list reveal">
-        <li class="service" data-id="service-server">
-          <h3 class="service-title"><button class="service-trigger" type="button" aria-expanded="true" aria-controls="service-panel-1" id="service-trigger-1" data-id="service-server-toggle"><span class="service-index">01</span><span class="service-name">Servidor próprio com aplicações instaladas</span><span class="service-plus" aria-hidden="true"></span></button></h3>
-          <div class="service-panel" id="service-panel-1" role="region" aria-labelledby="service-trigger-1">
-            <div class="service-body"><p>Um servidor só seu, configurado e com várias aplicações instaladas nele. São as chamadas aplicações <em>selfhosted</em>: programas que rodam no seu próprio servidor, em vez de ficarem na conta de outra empresa.</p><ul><li>Criação e instalação do servidor.</li><li>Instalação e configuração das aplicações escolhidas com você.</li><li>Indicação de um serviço de hospedagem bom e barato, quando você precisar.</li></ul></div>
+    <main id="conteudo" data-id="main-content">
+      <!-- ============ Início: o que a Clicks faz ============ -->
+      <section
+        class="section hero"
+        id="inicio"
+        aria-labelledby="hero-title"
+        data-id="hero-section"
+        style="padding-top: 70px"
+      >
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="t-label accent">Clicks · Soluções Tecnológicas</p>
+            <h1
+              class="t-display hero-title"
+              id="hero-title"
+              data-id="hero-title"
+            >
+              <span class="line"><span>Seu negócio</span></span>
+              <span class="line"><span>na internet,</span></span>
+              <span class="line"
+                ><span class="accent">do jeito certo.</span></span
+              >
+            </h1>
+            <p class="t-lead measure hero-sub">
+              Tudo explicado, sem nada subentendido.
+            </p>
+            <p class="muted measure hero-text">
+              A Clicks monta servidores próprios com aplicações instaladas, cria
+              sites e sistemas sob medida e cuida de tudo depois de entregue.
+              Cada decisão é explicada, e nada fica subentendido.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="#contato"
+                data-id="hero-contact-button"
+                data-ripple
+                >Falar com a Clicks
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg
+              ></a>
+              <a
+                class="btn btn-secondary"
+                href="#servicos"
+                data-id="hero-services-button"
+                >Ver o que fazemos</a
+              >
+            </div>
           </div>
-        </li>
-        <li class="service" data-id="service-custom">
-          <h3 class="service-title"><button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-panel-2" id="service-trigger-2" data-id="service-custom-toggle"><span class="service-index">02</span><span class="service-name">Sites e aplicações sob medida</span><span class="service-plus" aria-hidden="true"></span></button></h3>
-          <div class="service-panel" id="service-panel-2" role="region" aria-labelledby="service-trigger-2" hidden>
-            <div class="service-body"><p>Do site simples para mostrar o seu negócio na internet até o sistema próprio de uma empresa maior. Feito para o que você precisa, e não adaptado de um modelo pronto.</p><ul><li>Site de apresentação para quem hoje depende só de redes sociais.</li><li>Aplicações e sistemas personalizados.</li><li>Escolha dos serviços de apoio, como domínio, banco de dados e armazenamento.</li></ul></div>
-          </div>
-        </li>
-        <li class="service" data-id="service-support">
-          <h3 class="service-title"><button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-panel-3" id="service-trigger-3" data-id="service-support-toggle"><span class="service-index">03</span><span class="service-name">Suporte e manutenção</span><span class="service-plus" aria-hidden="true"></span></button></h3>
-          <div class="service-panel" id="service-panel-3" role="region" aria-labelledby="service-trigger-3" hidden>
-            <div class="service-body"><p>Para os sites, softwares e servidores feitos pela Clicks. Quem criou é quem cuida: conhece cada parte e sabe onde mexer.</p></div>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ Demonstração ============ -->
-  <section class="section" id="demo" aria-labelledby="demo-title" data-id="demo-section">
-    <div class="container demo-grid">
-      <header class="section-head reveal" style="margin-bottom:0;align-content:start">
-        <p class="t-label">Veja como funciona</p>
-        <h2 class="t-h2" id="demo-title">Um servidor próprio, na prática.</h2>
-        <p class="muted measure">Ligue e desligue as aplicações ao lado e veja o servidor responder. É uma simulação, só para você entender a ideia: <strong>não é um servidor real nem de um cliente</strong>.</p>
-        <p class="t-small muted measure">Quanto mais aplicações, mais memória e espaço são usados. Por isso a Clicks escolhe o servidor com folga, e não no limite.</p>
-      </header>
-
-      <div class="panel reveal" data-id="demo-panel">
-        <div class="panel-head">
-          <span class="t-label">Painel de exemplo</span>
-          <span class="badge" id="demo-state" role="status" data-id="demo-state-badge">Tudo certo</span>
-        </div>
-        <ul class="app-list" data-id="demo-app-list">
-          <li class="app" data-id="demo-app-files"><span class="app-name" id="app-files-label">Arquivos na nuvem</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="app-files-label" data-app="files" data-mem="14" data-disk="30" data-id="demo-app-files-switch"></button></li>
-          <li class="app" data-id="demo-app-notes"><span class="app-name" id="app-notes-label">Notas e documentos</span><button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="app-notes-label" data-app="notes" data-mem="8" data-disk="6" data-id="demo-app-notes-switch"></button></li>
-          <li class="app" data-id="demo-app-backup"><span class="app-name" id="app-backup-label">Cópias de segurança</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="app-backup-label" data-app="backup" data-mem="10" data-disk="34" data-id="demo-app-backup-switch"></button></li>
-          <li class="app" data-id="demo-app-monitor"><span class="app-name" id="app-monitor-label">Monitoramento</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="app-monitor-label" data-app="monitor" data-mem="12" data-disk="4" data-id="demo-app-monitor-switch"></button></li>
-          <li class="app" data-id="demo-app-photos"><span class="app-name" id="app-photos-label">Fotos</span><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="app-photos-label" data-app="photos" data-mem="16" data-disk="28" data-id="demo-app-photos-switch"></button></li>
-        </ul>
-        <div class="meters">
-          <div class="meter"><div class="meter-top"><span id="mem-label">Memória em uso</span><span id="mem-value" class="t-label"></span></div><div class="meter-bar" role="progressbar" aria-labelledby="mem-label" aria-valuemin="0" aria-valuemax="100" id="mem-bar" data-id="demo-memory-meter"><span id="mem-fill"></span></div></div>
-          <div class="meter"><div class="meter-top"><span id="disk-label">Espaço em uso</span><span id="disk-value" class="t-label"></span></div><div class="meter-bar" role="progressbar" aria-labelledby="disk-label" aria-valuemin="0" aria-valuemax="100" id="disk-bar" data-id="demo-disk-meter"><span id="disk-fill"></span></div></div>
-        </div>
-        <p class="panel-log t-label" id="demo-log" aria-live="polite" data-id="demo-log"></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Como cobramos ============ -->
-  <section class="section" id="cobranca" aria-labelledby="cobranca-title" data-id="billing-section">
-    <div class="container">
-      <div class="billing reveal">
-        <p class="t-label">Como cobramos</p>
-        <h2 class="t-h2" id="cobranca-title" style="margin-top:1rem;max-width:34rem">Você sabe pelo que está pagando, item por item.</h2>
-        <div class="billing-grid">
-          <div class="billing-item" data-id="billing-project">
-            <p class="t-label">Projeto</p>
-            <h3 class="t-h3">Mão de obra</h3>
-            <p class="muted">O trabalho de criar o que você precisa, com valor combinado antes de começar.</p>
-          </div>
-          <div class="billing-item" data-id="billing-infra">
-            <p class="t-label">Infraestrutura</p>
-            <h3 class="t-h3">Serviços de terceiros</h3>
-            <p class="muted">O que for gasto com hospedagem, domínio, banco de dados e armazenamento é repassado a você. A Clicks procura as opções boas e mais baratas.</p>
-          </div>
-          <div class="billing-item" data-id="billing-maintenance">
-            <p class="t-label">Manutenção</p>
-            <h3 class="t-h3">Suporte contínuo</h3>
-            <p class="muted">Mensalidade para manter tudo funcionando e atualizado depois da entrega.</p>
+          <div class="motif" aria-hidden="true" data-id="hero-motif">
+            <span class="ring ring-outer"></span
+            ><span class="ring ring-mid"></span>
+            <svg class="cursor" viewBox="0 0 21 32"><use href="#cursor" /></svg>
           </div>
         </div>
-        <p class="t-small muted billing-note">Os valores e as condições são combinados caso a caso, na conversa sobre o seu projeto.</p>
+      </section>
+
+      <div class="marquee" aria-hidden="true" data-id="marquee-strip">
+        <div class="marquee-track">
+          <span>Servidor próprio</span><span>Sites sob medida</span
+          ><span>Sistemas personalizados</span><span>Suporte e manutenção</span
+          ><span>Custo justo</span><span>Tudo explicado</span>
+          <span>Servidor próprio</span><span>Sites sob medida</span
+          ><span>Sistemas personalizados</span><span>Suporte e manutenção</span
+          ><span>Custo justo</span><span>Tudo explicado</span>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ Jeito de trabalhar ============ -->
-  <section class="section" id="jeito" aria-labelledby="jeito-title" data-id="approach-section">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="t-label">Jeito de trabalhar</p>
-        <h2 class="t-h2" id="jeito-title">Cuidar do seu projeto como se fosse nosso.</h2>
-      </header>
-      <ul class="principles">
-        <li class="principle reveal" data-id="principle-transparency"><p class="t-label">Transparência</p><h3 class="t-h3">Tudo explicado</h3><p class="muted">Sem custo escondido e sem termo técnico solto. Se algo precisa de explicação, ela vem junto.</p></li>
-        <li class="principle reveal" data-id="principle-care"><p class="t-label">Cuidado</p><h3 class="t-h3">Seu projeto vem em primeiro lugar</h3><p class="muted">Atenção aos detalhes, como quem cuida do que tem valor.</p></li>
-        <li class="principle reveal" data-id="principle-pace"><p class="t-label">Sem pressa</p><h3 class="t-h3">Margem para o imprevisto</h3><p class="muted">Prazos com folga, em vez de entregas no limite.</p></li>
-        <li class="principle reveal" data-id="principle-cost"><p class="t-label">Custo justo</p><h3 class="t-h3">Bom serviço, preço baixo</h3><p class="muted">Os serviços pagos de terceiros são escolhidos para ficarem o mais baratos possível sem perder qualidade.</p></li>
-        <li class="principle reveal" data-id="principle-growth"><p class="t-label">Crescimento</p><h3 class="t-h3">Feito para crescer com você</h3><p class="muted">O que é entregue hoje continua servindo quando o seu negócio ficar maior.</p></li>
-      </ul>
-    </div>
-  </section>
+      <!-- ============ O que fazemos ============ -->
+      <section
+        class="section"
+        id="servicos"
+        aria-labelledby="servicos-title"
+        data-id="services-section"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="t-label">O que fazemos</p>
+            <h2 class="t-h2" id="servicos-title">
+              Dois serviços, e o cuidado de quem fez continua depois da entrega.
+            </h2>
+            <p class="muted measure">
+              Você fala com uma pessoa só: a mesma que monta, instala, entrega e
+              dá suporte.
+            </p>
+          </header>
 
-  <!-- ============ Projetos ============ -->
-  <section class="section" id="projetos" aria-labelledby="projetos-title" data-id="projects-section">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="t-label">Projetos</p>
-        <h2 class="t-h2" id="projetos-title">O que já foi feito vai aparecer aqui.</h2>
-      </header>
-      <div class="empty reveal" data-id="projects-empty-state">
-        <div class="motif" aria-hidden="true"><span class="ring ring-outer"></span><span class="ring ring-mid"></span><svg class="cursor" viewBox="0 0 21 32"><use href="#cursor"/></svg></div>
-        <h3 class="t-h3">Em breve</h3>
-        <p class="muted measure">Estamos preparando a vitrine de projetos, com versões de demonstração para você experimentar online.</p>
-      </div>
-    </div>
-  </section>
+          <ol class="service-list reveal">
+            <li class="service" data-id="service-server">
+              <h3 class="service-title">
+                <button
+                  class="service-trigger"
+                  type="button"
+                  aria-expanded="true"
+                  aria-controls="service-panel-1"
+                  id="service-trigger-1"
+                  data-id="service-server-toggle"
+                >
+                  <span class="service-index">01</span
+                  ><span class="service-name"
+                    >Servidor próprio com aplicações instaladas</span
+                  ><span class="service-plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="service-panel"
+                id="service-panel-1"
+                role="region"
+                aria-labelledby="service-trigger-1"
+              >
+                <div class="service-body">
+                  <p>
+                    Um servidor só seu, configurado e com várias aplicações
+                    instaladas nele. São as chamadas aplicações
+                    <em>selfhosted</em>: programas que rodam no seu próprio
+                    servidor, em vez de ficarem na conta de outra empresa.
+                  </p>
+                  <ul>
+                    <li>Criação e instalação do servidor.</li>
+                    <li>
+                      Instalação e configuração das aplicações escolhidas com
+                      você.
+                    </li>
+                    <li>
+                      Indicação de um serviço de hospedagem bom e barato, quando
+                      você precisar.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="service" data-id="service-custom">
+              <h3 class="service-title">
+                <button
+                  class="service-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="service-panel-2"
+                  id="service-trigger-2"
+                  data-id="service-custom-toggle"
+                >
+                  <span class="service-index">02</span
+                  ><span class="service-name"
+                    >Sites e aplicações sob medida</span
+                  ><span class="service-plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="service-panel"
+                id="service-panel-2"
+                role="region"
+                aria-labelledby="service-trigger-2"
+                hidden
+              >
+                <div class="service-body">
+                  <p>
+                    Do site simples para mostrar o seu negócio na internet até o
+                    sistema próprio de uma empresa maior. Feito para o que você
+                    precisa, e não adaptado de um modelo pronto.
+                  </p>
+                  <ul>
+                    <li>
+                      Site de apresentação para quem hoje depende só de redes
+                      sociais.
+                    </li>
+                    <li>Aplicações e sistemas personalizados.</li>
+                    <li>
+                      Escolha dos serviços de apoio, como domínio, banco de
+                      dados e armazenamento.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="service" data-id="service-support">
+              <h3 class="service-title">
+                <button
+                  class="service-trigger"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="service-panel-3"
+                  id="service-trigger-3"
+                  data-id="service-support-toggle"
+                >
+                  <span class="service-index">03</span
+                  ><span class="service-name">Suporte e manutenção</span
+                  ><span class="service-plus" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <div
+                class="service-panel"
+                id="service-panel-3"
+                role="region"
+                aria-labelledby="service-trigger-3"
+                hidden
+              >
+                <div class="service-body">
+                  <p>
+                    Para os sites, softwares e servidores feitos pela Clicks.
+                    Quem criou é quem cuida: conhece cada parte e sabe onde
+                    mexer.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-  <!-- ============ Contato ============ -->
-  <section class="section" id="contato" aria-labelledby="contato-title" data-id="contact-section">
-    <div class="container contact-grid">
-      <header class="section-head reveal" style="margin-bottom:0;align-content:start">
-        <p class="t-label">Contato</p>
-        <h2 class="t-h2" id="contato-title">Conte o que você precisa.</h2>
-        <p class="muted measure">Descreva seu negócio e o que você quer resolver. Se ainda não sabe o que pedir, tudo bem: a conversa começa pelo seu problema.</p>
-      </header>
+      <!-- ============ Demonstração ============ -->
+      <section
+        class="section"
+        id="demo"
+        aria-labelledby="demo-title"
+        data-id="demo-section"
+      >
+        <div class="container demo-grid">
+          <header
+            class="section-head reveal"
+            style="margin-bottom: 0; align-content: start"
+          >
+            <p class="t-label">Veja como funciona</p>
+            <h2 class="t-h2" id="demo-title">
+              Um servidor próprio, na prática.
+            </h2>
+            <p class="muted measure">
+              Ligue e desligue as aplicações ao lado e veja o servidor
+              responder. É uma simulação, só para você entender a ideia:
+              <strong>não é um servidor real nem de um cliente</strong>.
+            </p>
+            <p class="t-small muted measure">
+              Quanto mais aplicações, mais memória e espaço são usados. Por isso
+              a Clicks escolhe o servidor com folga, e não no limite.
+            </p>
+          </header>
 
-      <form class="form reveal" id="contact-form" novalidate data-id="contact-form">
-        <div class="form-row">
-          <div>
-            <label class="label" for="nome">Nome</label>
-            <input class="field" id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-erro" data-id="contact-name-input">
-            <p class="field-msg" id="nome-erro" hidden data-id="contact-name-error"></p>
-          </div>
-          <div>
-            <label class="label" for="email">E-mail</label>
-            <input class="field" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-erro" data-id="contact-email-input">
-            <p class="field-msg" id="email-erro" hidden data-id="contact-email-error"></p>
+          <div class="panel reveal" data-id="demo-panel">
+            <div class="panel-head">
+              <span class="t-label">Painel de exemplo</span>
+              <span
+                class="badge"
+                id="demo-state"
+                role="status"
+                data-id="demo-state-badge"
+                >Tudo certo</span
+              >
+            </div>
+            <ul class="app-list" data-id="demo-app-list">
+              <li class="app" data-id="demo-app-files">
+                <span class="app-name" id="app-files-label"
+                  >Arquivos na nuvem</span
+                ><button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-labelledby="app-files-label"
+                  data-app="files"
+                  data-mem="14"
+                  data-disk="30"
+                  data-id="demo-app-files-switch"
+                ></button>
+              </li>
+              <li class="app" data-id="demo-app-notes">
+                <span class="app-name" id="app-notes-label"
+                  >Notas e documentos</span
+                ><button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="true"
+                  aria-labelledby="app-notes-label"
+                  data-app="notes"
+                  data-mem="8"
+                  data-disk="6"
+                  data-id="demo-app-notes-switch"
+                ></button>
+              </li>
+              <li class="app" data-id="demo-app-backup">
+                <span class="app-name" id="app-backup-label"
+                  >Cópias de segurança</span
+                ><button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="app-backup-label"
+                  data-app="backup"
+                  data-mem="10"
+                  data-disk="34"
+                  data-id="demo-app-backup-switch"
+                ></button>
+              </li>
+              <li class="app" data-id="demo-app-monitor">
+                <span class="app-name" id="app-monitor-label"
+                  >Monitoramento</span
+                ><button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="app-monitor-label"
+                  data-app="monitor"
+                  data-mem="12"
+                  data-disk="4"
+                  data-id="demo-app-monitor-switch"
+                ></button>
+              </li>
+              <li class="app" data-id="demo-app-photos">
+                <span class="app-name" id="app-photos-label">Fotos</span
+                ><button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="app-photos-label"
+                  data-app="photos"
+                  data-mem="16"
+                  data-disk="28"
+                  data-id="demo-app-photos-switch"
+                ></button>
+              </li>
+            </ul>
+            <div class="meters">
+              <div class="meter">
+                <div class="meter-top">
+                  <span id="mem-label">Memória em uso</span
+                  ><span id="mem-value" class="t-label"></span>
+                </div>
+                <div
+                  class="meter-bar"
+                  role="progressbar"
+                  aria-labelledby="mem-label"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  id="mem-bar"
+                  data-id="demo-memory-meter"
+                >
+                  <span id="mem-fill"></span>
+                </div>
+              </div>
+              <div class="meter">
+                <div class="meter-top">
+                  <span id="disk-label">Espaço em uso</span
+                  ><span id="disk-value" class="t-label"></span>
+                </div>
+                <div
+                  class="meter-bar"
+                  role="progressbar"
+                  aria-labelledby="disk-label"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  id="disk-bar"
+                  data-id="demo-disk-meter"
+                >
+                  <span id="disk-fill"></span>
+                </div>
+              </div>
+            </div>
+            <p
+              class="panel-log t-label"
+              id="demo-log"
+              aria-live="polite"
+              data-id="demo-log"
+            ></p>
           </div>
         </div>
+      </section>
+
+      <!-- ============ Como cobramos ============ -->
+      <section
+        class="section"
+        id="cobranca"
+        aria-labelledby="cobranca-title"
+        data-id="billing-section"
+      >
+        <div class="container">
+          <div class="billing reveal">
+            <p class="t-label">Como cobramos</p>
+            <h2
+              class="t-h2"
+              id="cobranca-title"
+              style="margin-top: 1rem; max-width: 34rem"
+            >
+              Você sabe pelo que está pagando, item por item.
+            </h2>
+            <div class="billing-grid">
+              <div class="billing-item" data-id="billing-project">
+                <p class="t-label">Projeto</p>
+                <h3 class="t-h3">Mão de obra</h3>
+                <p class="muted">
+                  O trabalho de criar o que você precisa, com valor combinado
+                  antes de começar.
+                </p>
+              </div>
+              <div class="billing-item" data-id="billing-infra">
+                <p class="t-label">Infraestrutura</p>
+                <h3 class="t-h3">Serviços de terceiros</h3>
+                <p class="muted">
+                  O que for gasto com hospedagem, domínio, banco de dados e
+                  armazenamento é repassado a você. A Clicks procura as opções
+                  boas e mais baratas.
+                </p>
+              </div>
+              <div class="billing-item" data-id="billing-maintenance">
+                <p class="t-label">Manutenção</p>
+                <h3 class="t-h3">Suporte contínuo</h3>
+                <p class="muted">
+                  Mensalidade para manter tudo funcionando e atualizado depois
+                  da entrega.
+                </p>
+              </div>
+            </div>
+            <p class="t-small muted billing-note">
+              Os valores e as condições são combinados caso a caso, na conversa
+              sobre o seu projeto.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Jeito de trabalhar ============ -->
+      <section
+        class="section"
+        id="jeito"
+        aria-labelledby="jeito-title"
+        data-id="approach-section"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="t-label">Jeito de trabalhar</p>
+            <h2 class="t-h2" id="jeito-title">
+              Cuidar do seu projeto como se fosse nosso.
+            </h2>
+          </header>
+          <ul class="principles">
+            <li class="principle reveal" data-id="principle-transparency">
+              <p class="t-label">Transparência</p>
+              <h3 class="t-h3">Tudo explicado</h3>
+              <p class="muted">
+                Sem custo escondido e sem termo técnico solto. Se algo precisa
+                de explicação, ela vem junto.
+              </p>
+            </li>
+            <li class="principle reveal" data-id="principle-care">
+              <p class="t-label">Cuidado</p>
+              <h3 class="t-h3">Seu projeto vem em primeiro lugar</h3>
+              <p class="muted">
+                Atenção aos detalhes, como quem cuida do que tem valor.
+              </p>
+            </li>
+            <li class="principle reveal" data-id="principle-pace">
+              <p class="t-label">Sem pressa</p>
+              <h3 class="t-h3">Margem para o imprevisto</h3>
+              <p class="muted">
+                Prazos com folga, em vez de entregas no limite.
+              </p>
+            </li>
+            <li class="principle reveal" data-id="principle-cost">
+              <p class="t-label">Custo justo</p>
+              <h3 class="t-h3">Bom serviço, preço baixo</h3>
+              <p class="muted">
+                Os serviços pagos de terceiros são escolhidos para ficarem o
+                mais baratos possível sem perder qualidade.
+              </p>
+            </li>
+            <li class="principle reveal" data-id="principle-growth">
+              <p class="t-label">Crescimento</p>
+              <h3 class="t-h3">Feito para crescer com você</h3>
+              <p class="muted">
+                O que é entregue hoje continua servindo quando o seu negócio
+                ficar maior.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ Projetos ============ -->
+      <section
+        class="section"
+        id="projetos"
+        aria-labelledby="projetos-title"
+        data-id="projects-section"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="t-label">Projetos</p>
+            <h2 class="t-h2" id="projetos-title">
+              O que já foi feito vai aparecer aqui.
+            </h2>
+          </header>
+          <div class="empty reveal" data-id="projects-empty-state">
+            <div class="motif" aria-hidden="true">
+              <span class="ring ring-outer"></span
+              ><span class="ring ring-mid"></span
+              ><svg class="cursor" viewBox="0 0 21 32">
+                <use href="#cursor" />
+              </svg>
+            </div>
+            <h3 class="t-h3">Em breve</h3>
+            <p class="muted measure">
+              Estamos preparando a vitrine de projetos, com versões de
+              demonstração para você experimentar online.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Contato ============ -->
+      <section
+        class="section"
+        id="contato"
+        aria-labelledby="contato-title"
+        data-id="contact-section"
+      >
+        <div class="container contact-grid">
+          <header
+            class="section-head reveal"
+            style="margin-bottom: 0; align-content: start"
+          >
+            <p class="t-label">Contato</p>
+            <h2 class="t-h2" id="contato-title">Conte o que você precisa.</h2>
+            <p class="muted measure">
+              Descreva seu negócio e o que você quer resolver. Se ainda não sabe
+              o que pedir, tudo bem: a conversa começa pelo seu problema.
+            </p>
+          </header>
+
+          <form
+            class="form reveal"
+            id="contact-form"
+            novalidate
+            data-id="contact-form"
+          >
+            <div class="form-row">
+              <div>
+                <label class="label" for="nome">Nome</label>
+                <input
+                  class="field"
+                  id="nome"
+                  name="nome"
+                  type="text"
+                  autocomplete="name"
+                  required
+                  aria-describedby="nome-erro"
+                  data-id="contact-name-input"
+                />
+                <p
+                  class="field-msg"
+                  id="nome-erro"
+                  hidden
+                  data-id="contact-name-error"
+                ></p>
+              </div>
+              <div>
+                <label class="label" for="email">E-mail</label>
+                <input
+                  class="field"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  aria-describedby="email-erro"
+                  data-id="contact-email-input"
+                />
+                <p
+                  class="field-msg"
+                  id="email-erro"
+                  hidden
+                  data-id="contact-email-error"
+                ></p>
+              </div>
+            </div>
+            <div>
+              <label class="label" for="assunto">O que você precisa?</label>
+              <select
+                class="field"
+                id="assunto"
+                name="assunto"
+                data-id="contact-subject-select"
+              >
+                <option>Servidor próprio com aplicações</option>
+                <option>Site ou aplicação sob medida</option>
+                <option>Suporte e manutenção</option>
+                <option>Ainda não sei, quero conversar</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="mensagem">Mensagem</label>
+              <textarea
+                class="field"
+                id="mensagem"
+                name="mensagem"
+                required
+                aria-describedby="mensagem-erro"
+                data-id="contact-message-input"
+              ></textarea>
+              <p
+                class="field-msg"
+                id="mensagem-erro"
+                hidden
+                data-id="contact-message-error"
+              ></p>
+            </div>
+            <div>
+              <button
+                class="btn btn-primary"
+                type="submit"
+                data-id="contact-submit-button"
+                data-ripple
+              >
+                Preparar mensagem
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </button>
+            </div>
+            <div
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+              data-id="contact-form-status"
+            ></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-id="main-footer">
+      <div class="container footer-inner">
         <div>
-          <label class="label" for="assunto">O que você precisa?</label>
-          <select class="field" id="assunto" name="assunto" data-id="contact-subject-select">
-            <option>Servidor próprio com aplicações</option>
-            <option>Site ou aplicação sob medida</option>
-            <option>Suporte e manutenção</option>
-            <option>Ainda não sei, quero conversar</option>
-          </select>
+          <a
+            class="logo"
+            href="#inicio"
+            data-id="footer-logo-link"
+            aria-label="Clicks, voltar ao início"
+            ><svg class="logo-mark" aria-hidden="true">
+              <use href="#logo-mark" /></svg
+            ><span>clicks</span></a
+          >
+          <p class="t-small muted" style="margin-top: 0.75rem">
+            Clicks · Soluções Tecnológicas
+          </p>
         </div>
-        <div>
-          <label class="label" for="mensagem">Mensagem</label>
-          <textarea class="field" id="mensagem" name="mensagem" required aria-describedby="mensagem-erro" data-id="contact-message-input"></textarea>
-          <p class="field-msg" id="mensagem-erro" hidden data-id="contact-message-error"></p>
-        </div>
-        <div>
-          <button class="btn btn-primary" type="submit" data-id="contact-submit-button" data-ripple>Preparar mensagem <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
-        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden data-id="contact-form-status"></div>
-      </form>
-    </div>
-  </section>
-</main>
+        <nav aria-label="Rodapé" data-id="footer-nav">
+          <ul class="footer-nav">
+            <li>
+              <a href="#servicos" data-id="footer-services-link"
+                >O que fazemos</a
+              >
+            </li>
+            <li>
+              <a href="#cobranca" data-id="footer-billing-link"
+                >Como cobramos</a
+              >
+            </li>
+            <li>
+              <a href="#jeito" data-id="footer-approach-link"
+                >Jeito de trabalhar</a
+              >
+            </li>
+            <li>
+              <a href="#projetos" data-id="footer-projects-link">Projetos</a>
+            </li>
+            <li>
+              <a href="#contato" data-id="footer-contact-link">Contato</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
 
-<footer class="site-footer" data-id="main-footer">
-  <div class="container footer-inner">
-    <div>
-      <a class="logo" href="#inicio" data-id="footer-logo-link" aria-label="Clicks, voltar ao início"><svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"/></svg><span>clicks</span></a>
-      <p class="t-small muted" style="margin-top:.75rem">Clicks · Soluções Tecnológicas</p>
-    </div>
-    <nav aria-label="Rodapé" data-id="footer-nav">
-      <ul class="footer-nav">
-        <li><a href="#servicos" data-id="footer-services-link">O que fazemos</a></li>
-        <li><a href="#cobranca" data-id="footer-billing-link">Como cobramos</a></li>
-        <li><a href="#jeito" data-id="footer-approach-link">Jeito de trabalhar</a></li>
-        <li><a href="#projetos" data-id="footer-projects-link">Projetos</a></li>
-        <li><a href="#contato" data-id="footer-contact-link">Contato</a></li>
-      </ul>
-    </nav>
-  </div>
-</footer>
-
-<script src="js/config.js"></script>
-<script src="js/main.js"></script>
-<script src="js/effects.js"></script>
-<script src="js/server-demo.js"></script>
-<script src="js/services.js"></script>
-</body>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/server-demo.js"></script>
+    <script src="js/services.js"></script>
+  </body>
 </html>
